@@ -1,0 +1,285 @@
+{
+  "versao": "pc3_v2",
+  "projeto": "UESB – Aprendizado de Máquina – Grupo 2 – SIM, Bahia, 2022 a 2025",
+  "etapa": "PC3 – Etapa 4: coleta, preparação e análise exploratória",
+  "entrada": {
+    "sim_BA_2022_2025_base_estudo.csv.gz": {
+      "id_drive": "1SirIbAWut2fnjmmawKlNXGb3EyEKJUF9",
+      "sha256": "64fc58f6c1043388a8dcd246541170e7562277034821d38576ed3089523d1cd9"
+    },
+    "DOBA2022_bruto.csv": {
+      "id_drive": "1ngl1OH1VHVqUYLBXAqUPhRIslPQZow0R",
+      "sha256": "27b2696ed23488f953c182ddd04c50b536af778c395a8d14fc5adb594e70d38f"
+    },
+    "DOBA2023_bruto.csv": {
+      "id_drive": "1sExg3vdOtPuYlj3L7eyHJsZyt_XyGgY_",
+      "sha256": "7fd7f7b88d5ed38c40a5ec4f7521c179f8705e67e74022d01c313e09e127c387"
+    },
+    "DOBA2024_bruto.csv": {
+      "id_drive": "1HcL9bS7kXKl1gIa7z7BsFbmanXZS7Xmh",
+      "sha256": "20aca1850f05c648bb43cf6e86b98a47179890ce09c02df54ac264b5f3b8b141"
+    },
+    "DOBA2025_bruto.csv": {
+      "id_drive": "1TyF49CMaIk-HURuteoFN7AkNUD-J-5jg",
+      "sha256": "fc44b3b4cc7be4267fb2d7882575609c158c42ba536b2aad0a1ea8d5d5a19cfd"
+    }
+  },
+  "diagnostico_base_bruta": {
+    "registros": 423233,
+    "colunas": 87,
+    "atributos_completos": 17,
+    "atributos_vazios": 5,
+    "atributos_com_mais_de_80pct_ausentes": 44,
+    "registros_repetidos_exceto_contador": 16,
+    "registros_repetidos_na_populacao": 2,
+    "possiveis_duplicidades_campos_identificacao": 48,
+    "datas_de_obito_invalidas": 0
+  },
+  "criterios": {
+    "idade_minima": 1,
+    "idade_maxima": 110,
+    "exclusao_municipio_ignorado": true,
+    "codigos_ignorado": {
+      "SEXO": [
+        "0",
+        "9",
+        "I"
+      ],
+      "ESTCIV": [
+        "9"
+      ],
+      "ESC2010": [
+        "9"
+      ],
+      "CODMUNRES": [
+        "290000"
+      ]
+    },
+    "valores_ausentes_na_leitura": [
+      "",
+      "None",
+      "nan",
+      "NaN"
+    ],
+    "correcao_nomes_regioes": "CP850 lido como ISO-8859-1 no PC2; sufixo ' - BA' retirado"
+  },
+  "exclusoes": [
+    {
+      "etapa": "Idade acima de 110 anos",
+      "retirados": 227,
+      "externas_retiradas": 9
+    },
+    {
+      "etapa": "Sem região de saúde (município ignorado)",
+      "retirados": 532,
+      "externas_retiradas": 283
+    }
+  ],
+  "base_final": {
+    "registros": 411933,
+    "colunas": [
+      "ANO_OBITO",
+      "CODMUNRES",
+      "NO_REGSAUD",
+      "IDADE_ANOS",
+      "SEXO",
+      "RACACOR",
+      "ESTCIV",
+      "ESC2010",
+      "ALVO_CAUSA_EXTERNA"
+    ],
+    "causas_externas": 53508
+  },
+  "particoes": {
+    "treino": {
+      "anos": [
+        2022,
+        2023
+      ],
+      "registros": 204805,
+      "causas_externas": 26983
+    },
+    "validacao": {
+      "anos": [
+        2024
+      ],
+      "registros": 103515,
+      "causas_externas": 13660
+    },
+    "teste": {
+      "anos": [
+        2025
+      ],
+      "registros": 103613,
+      "causas_externas": 12865
+    }
+  },
+  "conjuntos": {
+    "M1": [
+      "IDADE_ANOS",
+      "SEXO"
+    ],
+    "M2": [
+      "IDADE_ANOS",
+      "SEXO",
+      "RACACOR",
+      "ESTCIV",
+      "ESC2010"
+    ],
+    "M3": [
+      "IDADE_ANOS",
+      "SEXO",
+      "RACACOR",
+      "ESTCIV",
+      "ESC2010",
+      "NO_REGSAUD"
+    ]
+  },
+  "preprocessamento": {
+    "ajustado_em": "treino (2022 e 2023)",
+    "parametros": {
+      "M1": {
+        "mediana_idade": 71.0,
+        "media_idade": 66.59603525304559,
+        "desvio_idade": 21.262567273830562,
+        "categorias": {
+          "SEXO": [
+            "1",
+            "2",
+            "Ignorado ou em branco"
+          ]
+        },
+        "colunas_geradas": 4
+      },
+      "M2": {
+        "mediana_idade": 71.0,
+        "media_idade": 66.59603525304559,
+        "desvio_idade": 21.262567273830562,
+        "categorias": {
+          "SEXO": [
+            "1",
+            "2",
+            "Ignorado ou em branco"
+          ],
+          "RACACOR": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "Ignorado ou em branco"
+          ],
+          "ESTCIV": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "Ignorado ou em branco"
+          ],
+          "ESC2010": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "Ignorado ou em branco"
+          ]
+        },
+        "colunas_geradas": 23
+      },
+      "M3": {
+        "mediana_idade": 71.0,
+        "media_idade": 66.59603525304559,
+        "desvio_idade": 21.262567273830562,
+        "categorias": {
+          "SEXO": [
+            "1",
+            "2",
+            "Ignorado ou em branco"
+          ],
+          "RACACOR": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "Ignorado ou em branco"
+          ],
+          "ESTCIV": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "Ignorado ou em branco"
+          ],
+          "ESC2010": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "Ignorado ou em branco"
+          ],
+          "NO_REGSAUD": [
+            "Alagoinhas",
+            "Barreiras",
+            "Brumado",
+            "Camaçari",
+            "Cruz das Almas",
+            "Feira de Santana",
+            "Guanambi",
+            "Ibotirama",
+            "Ilhéus",
+            "Irecê",
+            "Itaberaba",
+            "Itabuna",
+            "Itapetinga",
+            "Jacobina",
+            "Jequié",
+            "Juazeiro",
+            "Paulo Afonso",
+            "Porto Seguro",
+            "Ribeira do Pombal",
+            "Salvador",
+            "Santa Maria da Vitória",
+            "Santo Antônio de Jesus",
+            "Seabra",
+            "Senhor do Bonfim",
+            "Serrinha",
+            "Teixeira de Freitas",
+            "Valença",
+            "Vitória da Conquista"
+          ]
+        },
+        "colunas_geradas": 51
+      }
+    }
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0"
+  },
+  "arquivos": {
+    "pc3_v2_base_final.csv": "ba5560ad9997ec330edc70bd1854a73745cb3aadccaccc35fcb51c32c3837dde",
+    "pc3_v2_treino.csv": "2e0e9fd1a1ac969ddf5256b635e07ca0b311f0096a177fda4c68583753b3b263",
+    "pc3_v2_validacao.csv": "5ae5c01d08c3691143a2ace90954130a51df6afc8e8606e37ff987c29b743ab5",
+    "pc3_v2_teste.csv": "53525196c01e9cfc810a7d3138629a0897b02881db23e7799315efcbece5493a",
+    "pc3_v2_dicionario_atributos.csv": "fa0ab9355901cc59ea0ebe3af6f1e14d8e21b89e604d3324942bdbbf8ea1eff4",
+    "pc3_v2_LEIAME.txt": "f3aa6d3697094fbf9e544672ac477f06ad322936c7e4147b651f1ebb41f2153d",
+    "pc3_v2_preprocessador_M1.joblib": "47b2a6082217ce77f5363e64775e658a3e5c3f069aa01597432e92c3c2647898",
+    "pc3_v2_preprocessador_M2.joblib": "f9457d0b199466df9c10dc7b5834d0f05d5befde8814b6dfd2fbb3a7cd2fb698",
+    "pc3_v2_preprocessador_M3.joblib": "84b43299f8c11c7367b6a2b0e802b7112e85bc3b9556358e40462c9b472305d5",
+    "pc3_v2_figura_1_classes.png": "acf108f962b1ebaff51642eaae93dc02058804ff7daff3adcface65e75cd4c30",
+    "pc3_v2_figura_2_idade.png": "1a438b8a6d7eeb840cd084fa93a190b0ec0df6f947d52894b127af7f00d82cd3",
+    "pc3_v2_figura_3_perfil_sociodemografico.png": "b140ef56c47ee3986212bf93e8f30ba1b02fbf3ea4ca48b40a5de9e8a6e331ae",
+    "pc3_v2_figura_4_distribuicao_anual.png": "50caafd48e1e30f16a33d5ac2e3ca28a43e42a11bac3a6d1644590c6d1d8effb",
+    "pc3_v2_figura_5_regioes_de_saude.png": "9a829d17af9fb803364eaa01dbeb6b5e93f4658b4f0ee01670b73c5c81d5198c"
+  }
+}

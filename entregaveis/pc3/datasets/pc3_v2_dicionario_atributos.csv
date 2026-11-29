@@ -1,0 +1,10 @@
+Coluna,Descrição,Tipo,Valores,Ausentes,Ausentes (%),Origem,Uso no estudo
+ANO_OBITO,Ano do óbito,inteiro,2022 a 2025,0,0.0,Declaração de Óbito – SIM/DATASUS: ano extraído de DTOBITO,Divisão temporal; não é preditor
+CODMUNRES,Município de residência,texto,Código IBGE de 6 dígitos (29xxxx),0,0.0,Declaração de Óbito – SIM/DATASUS: CODMUNRES,Rastreabilidade; não é preditor
+NO_REGSAUD,Região de saúde de residência,texto,28 regiões de saúde da Bahia,0,0.0,CODMUNRES associado às tabelas rl_municip_regsaud e tb_regsaud da Base Territorial do DATASUS (junho de 2026),Preditor (M3)
+IDADE_ANOS,"Idade ao morrer, em anos completos",inteiro,1 a 110,0,0.0,Declaração de Óbito – SIM/DATASUS: IDADE (código de três posições convertido em anos),"Preditor (M1, M2, M3)"
+SEXO,Sexo,texto,1 = masculino; 2 = feminino,25,0.01,Declaração de Óbito – SIM/DATASUS: SEXO,"Preditor (M1, M2, M3)"
+RACACOR,Raça/cor,texto,1 = branca; 2 = preta; 3 = amarela; 4 = parda; 5 = indígena,11785,2.86,Declaração de Óbito – SIM/DATASUS: RACACOR,"Preditor (M2, M3)"
+ESTCIV,Situação conjugal,texto,1 = solteiro; 2 = casado; 3 = viúvo; 4 = separado judicialmente ou divorciado; 5 = união estável,41320,10.03,Declaração de Óbito – SIM/DATASUS: ESTCIV,"Preditor (M2, M3)"
+ESC2010,Escolaridade (nível da última série concluída),texto,0 = sem escolaridade; 1 = fundamental I; 2 = fundamental II; 3 = médio; 4 = superior incompleto; 5 = superior completo,73780,17.91,Declaração de Óbito – SIM/DATASUS: ESC2010,"Preditor (M2, M3)"
+ALVO_CAUSA_EXTERNA,Classe da causa básica do óbito,inteiro,1 = causa externa (CID-10 V01 a Y98); 0 = demais causas,0,0.0,"Declaração de Óbito – SIM/DATASUS: derivado de CAUSABAS, que não está na base",Variável-alvo

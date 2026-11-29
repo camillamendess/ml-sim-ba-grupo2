@@ -1,0 +1,30 @@
+DATASET FINAL DO GRUPO 2 – SIM, BAHIA, 2022 A 2025 (pc3_v2)
+UESB – Aprendizado de Máquina – Laboratório de Dados Públicos em Saúde
+
+Fonte original
+  Sistema de Informações sobre Mortalidade (SIM), Ministério da Saúde/DATASUS.
+  Microdados de declarações de óbito por residência da Bahia, obtidos no servidor FTP do DATASUS:
+    DOBA2022.dbc, DOBA2023.dbc e DOBA2024.dbc (definitivos), em /dissemin/publicos/SIM/CID10/DORES,
+    atualizados em 21/12/2023, 19/12/2024 e 23/12/2025;
+    DOBA2025.dbc (preliminar), em /dissemin/publicos/SIM/PRELIM/DORES, atualizado em 28/08/2026.
+  Dicionário de dados: Estrutura_do_SIM_2025.pdf, em /dissemin/publicos/SIM/CID10/DOCS.
+  Regiões de saúde: Base Territorial do DATASUS, pacote de junho de 2026 (/territorio/tabelas/2026).
+
+Recorte
+  Óbitos não fetais de residentes da Bahia, de 2022 a 2025, com idade entre 1 e 110 anos
+  e município de residência informado: 411.933 registros.
+
+Tratamentos
+  Idade convertida em anos; códigos de informação ignorada convertidos em campo vazio;
+  nomes das regiões de saúde corrigidos da codificação CP850; exclusão de idades acima de 110 anos
+  e de óbitos com município de residência ignorado. A causa básica foi usada apenas para construir
+  a variável-alvo e não está no arquivo.
+
+Arquivos
+  pc3_v2_base_final.csv: dataset final (411.933 linhas, 9 colunas).
+  pc3_v2_treino.csv, pc3_v2_validacao.csv e pc3_v2_teste.csv: anos 2022 e 2023, 2024 e 2025.
+  pc3_v2_dicionario_atributos.csv: descrição de cada coluna.
+
+Leitura
+  CSV em UTF-8, separado por vírgula, com cabeçalho. Campos ausentes estão vazios.
+  Leia CODMUNRES, NO_REGSAUD, SEXO, RACACOR, ESTCIV e ESC2010 como texto.
