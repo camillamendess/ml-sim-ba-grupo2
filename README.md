@@ -11,7 +11,7 @@ Qual o ganho de desempenho na discriminação de óbitos por causas externas em 
 
 - Tarefa: classificação binária supervisionada
 - Alvo: 1 quando a causa básica (CAUSABAS) está no Capítulo XX da CID-10 (V01 a Y98), 0 nos demais casos
-- Classe positiva: 13,04% dos óbitos
+- Classe positiva: 53.508 dos 411.933 óbitos da base final (12,99%)
 
 | Conjunto | Atributos |
 |---|---|
@@ -22,34 +22,36 @@ Qual o ganho de desempenho na discriminação de óbitos por causas externas em 
 ## Métodos
 
 - Algoritmos: Regressão Logística, Random Forest, KNN e MLP (scikit-learn), cada um com M1, M2 e M3
-- Validação temporal: ajuste com treino em 2022 e 2023 e avaliação em 2024; modelo final treinado em 2022 a 2024; teste único em 2025
+- Validação temporal: treino em 2022 e 2023, escolha de hiperparâmetros e limiar em 2024, reajuste com 2022 a 2024 e teste único em 2025
 - Métricas: ROC-AUC e PR-AUC; o ganho é a diferença entre conjuntos
-- Desbalanceamento: pesos por classe ou subamostragem, aplicados só no treino, dentro de um Pipeline da imbalanced-learn
+- Desbalanceamento: pesos por classe ou subamostragem, aplicados só no treino
 
 ## Dados
 
 - Fonte: microdados da Declaração de Óbito por residência (DATASUS, arquivos `DOBA2022` a `DOBA2025.dbc`); 2022 a 2024 definitivos, 2025 preliminar
-- Base do estudo: 412.692 óbitos não fetais de residentes na Bahia com 1 ano ou mais
-- Regiões de saúde: base territorial do DATASUS
-- Os dados brutos não são versionados. O notebook baixa os arquivos direto do servidor do DATASUS.
-- O dataset final não contém campos que permitam identificar pessoas.
+- Base do estudo (PC2): 412.692 óbitos não fetais de residentes na Bahia com 1 ano ou mais
+- Base final (PC3): 411.933 óbitos, após excluir 227 idades acima de 110 anos e 532 óbitos com município de residência ignorado
+- Divisão: treino 204.805 (2022 e 2023), validação 103.515 (2024) e teste 103.613 (2025)
+- Regiões de saúde: Base Territorial do DATASUS, pacote de junho de 2026
+- O dataset final não contém campos que permitam identificar pessoas
 
 ## Estrutura
 
 ```
-notebooks/   verificação da base, etapas do projeto e notebook final
-src/         preparação, pipeline e métricas comuns
-data/        dataset final e dicionário de atributos
-resultados/  métricas de cada modelo e conjunto
-figs/        gráficos
-docs/        relatório, slides e diagrama de integração
-entregaveis/ subpastas com cada PC e seus entregáveis finais solicitados
+notebooks/    notebooks de cada ponto de controle
+data/         arquivos brutos e base do estudo gravados pelo PC2
+docs/         documentos de apoio
+entregaveis/  uma subpasta por ponto de controle, com os entregáveis finais
 ```
 
 ## Como executar
 
-1. Baixe o notebook final em `notebooks/` e abra no Google Colab
-2. Execute as células em ordem; os arquivos .dbc são baixados e convertidos com `pyreaddbc`
+Os notebooks são executados no Google Colab, em ordem, e trocam arquivos pela pasta compartilhada do grupo no Google Drive (`Drive-Grupo02`):
+
+1. `PC2_Notebook_Carregamento_Grupo2.ipynb` baixa os arquivos do servidor do DATASUS, gera a base do estudo e grava os arquivos no Drive
+2. `PC3_Notebook_Preparacao_Grupo2.ipynb` lê esses arquivos do Drive, faz a análise exploratória e a preparação e publica no Drive os arquivos com prefixo `pc3_v2_` (também disponíveis em `entregaveis/pc3/`)
+
+A conta usada precisa ter acesso à pasta `Drive-Grupo02`. Os pré-processadores `.joblib` foram gravados com scikit-learn 1.6.1.
 
 ## Integrantes
 
