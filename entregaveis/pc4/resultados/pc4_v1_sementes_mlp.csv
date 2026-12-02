@@ -1,0 +1,19 @@
+conjunto,tratamento_desbalanceamento,hiperparametros,semente,roc_auc_validacao,pr_auc_validacao,epocas,melhor_epoca
+M1,subamostragem=1:1,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",42,0.8521731587567507,0.6116157075863329,23,13
+M1,subamostragem=1:1,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",43,0.8522746990372401,0.6114080523916633,34,24
+M1,subamostragem=1:1,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",44,0.8518366922371188,0.6107191920246667,46,36
+M1,nenhum,"{""alpha"": 0.001, ""hidden_layer_sizes"": [32]}",42,0.8518827869172336,0.6109936887972796,30,20
+M1,nenhum,"{""alpha"": 0.001, ""hidden_layer_sizes"": [32]}",43,0.8517582263860444,0.611426872486524,63,53
+M1,nenhum,"{""alpha"": 0.001, ""hidden_layer_sizes"": [32]}",44,0.8518475666791291,0.6111088004898942,61,51
+M2,subamostragem=1:1,"{""alpha"": 0.01, ""hidden_layer_sizes"": [32]}",42,0.8605136610610571,0.6358301806341584,64,54
+M2,subamostragem=1:1,"{""alpha"": 0.01, ""hidden_layer_sizes"": [32]}",43,0.8608976414987121,0.6347963857045041,78,68
+M2,subamostragem=1:1,"{""alpha"": 0.01, ""hidden_layer_sizes"": [32]}",44,0.8600651464418068,0.6330191550097745,74,64
+M2,nenhum,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",42,0.8603453371639177,0.6388090061905194,22,12
+M2,nenhum,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",43,0.8604170274167923,0.6420184450791767,43,33
+M2,nenhum,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",44,0.8604774484970213,0.6400613146934154,28,18
+M3,subamostragem=1:1,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",42,0.8656268754287961,0.6307947171631662,18,8
+M3,subamostragem=1:1,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",43,0.8661056331768614,0.630621375159787,25,15
+M3,subamostragem=1:1,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",44,0.8649644102875034,0.6386797559683711,25,15
+M3,nenhum,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",42,0.8662561791231407,0.6494109610128499,20,10
+M3,nenhum,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",43,0.8665241775976635,0.6525419018177631,30,20
+M3,nenhum,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",44,0.8663795648316757,0.6511482418923427,32,22

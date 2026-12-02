@@ -38,10 +38,11 @@ Qual o ganho de desempenho na discriminação de óbitos por causas externas em 
 ## Estrutura
 
 ```
-notebooks/    notebooks de cada ponto de controle
 data/         arquivos brutos e base do estudo gravados pelo PC2
 docs/         documentos de apoio
 entregaveis/  uma subpasta por ponto de controle, com os entregáveis finais
+figs/         figuras geradas pelos notebooks
+notebooks/    notebooks de cada ponto de controle
 ```
 
 ## Como executar
@@ -50,6 +51,7 @@ Os notebooks são executados no Google Colab, em ordem, e trocam arquivos pela p
 
 1. `PC2_Notebook_Carregamento_Grupo2.ipynb` baixa os arquivos do servidor do DATASUS, gera a base do estudo e grava os arquivos no Drive
 2. `PC3_Notebook_Preparacao_Grupo2.ipynb` lê esses arquivos do Drive, faz a análise exploratória e a preparação e publica no Drive os arquivos com prefixo `pc3_v2_` (também disponíveis em `entregaveis/pc3/`)
+3. `PC4_Notebook_Modelagem_Grupo2.ipynb` lê do Drive os arquivos `pc3_v2_`, ajusta a regressão logística, o Random Forest, o MLP e o KNN em M1, M2 e M3, avalia na validação de 2024 e publica no Drive os arquivos com prefixo `pc4_v1_` (também disponíveis em `entregaveis/pc4/resultados/`). Com RETREINAR = False, os algoritmos já publicados são lidos do Drive em vez de treinados de novo.
 
 A conta usada precisa ter acesso à pasta `Drive-Grupo02`. Os pré-processadores `.joblib` foram gravados com scikit-learn 1.6.1.
 
