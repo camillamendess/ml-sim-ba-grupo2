@@ -1,0 +1,39 @@
+{
+  "versao": "pc5_v1",
+  "etapa": "PC5 – avaliação final no teste de 2025",
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1"
+  },
+  "semente": 42,
+  "entradas": {
+    "pc3_v2_treino.csv": "2e0e9fd1a1ac969ddf5256b635e07ca0b311f0096a177fda4c68583753b3b263",
+    "pc3_v2_validacao.csv": "5ae5c01d08c3691143a2ace90954130a51df6afc8e8606e37ff987c29b743ab5",
+    "pc3_v2_teste.csv": "53525196c01e9cfc810a7d3138629a0897b02881db23e7799315efcbece5493a"
+  },
+  "arquivos": {
+    "pc5_v1_ajustes_knn.csv": "4b2a3da6325f43b894cf880b8290f6e5944880d4084856867635cb31d1d82208",
+    "pc5_v1_ajustes_logistica.csv": "ccb02014438474112e4227b8a463b0d3e566275659e73b784251a2f667a749a6",
+    "pc5_v1_ajustes_mlp.csv": "1b1d8d1ca06efc030c1bb5c2d2b75e5d9246eb037198c9bfaa38c515ecbf78cd",
+    "pc5_v1_ajustes_random_forest.csv": "73671372b6c8f66a640dac32737d00e8459b01ef7b327f834f84fa2e14539329",
+    "pc5_v1_calibracao_faixas.csv": "c3dc8288ecb4f524b1c06c7aa9593d5198fb181d22d64a238f0963f9ad108f84",
+    "pc5_v1_calibracao_resumo.csv": "4ac4b14afff59aa9c99be499f288ebd80a9537478735ff22dbc48ae03be7336e",
+    "pc5_v1_comparacao_algoritmos.csv": "4cd1f8e061f94a1122fd8e7add9d38035ad7a8ecb463e42c08955a0f0520a954",
+    "pc5_v1_figura_algoritmos_teste.png": "2620059cd439a18a00126af28a98a1ac4ed0a1527553beaa8a3f0ab4df472a95",
+    "pc5_v1_figura_calibracao_teste.png": "19989c55acb526acffc31583d93033dc4a030a280d08f6488745bdc988a91152",
+    "pc5_v1_figura_curvas_teste.png": "ec72232b2e339721be3c3d697b95f3562235119839d2f70c507acfdd1be8bb57",
+    "pc5_v1_figura_ganhos_teste.png": "5c9c659b12e0428dd4179b1e8082cec5f31be9af423ffae77a42b57f24528aad",
+    "pc5_v1_figura_validacao_teste.png": "108362b01b26fbab998b5c3aa7c4b1c8d9f8874558a2764844976d4befff41f3",
+    "pc5_v1_ganhos_teste.csv": "597da5fce59104a52070965548044ae41bb5b861a71d13f4917e41cc74b63c11",
+    "pc5_v1_previsoes_teste_knn.csv.gz": "0998a0f6a3336a5e79f4d944fd9b6f11df1e2a678df384e0c8ab2a1f0ca9296f",
+    "pc5_v1_previsoes_teste_logistica.csv.gz": "66e831227d3e4c6c165e94641f710d1249052e5e91b9f2b955b062d10f3817df",
+    "pc5_v1_previsoes_teste_mlp.csv.gz": "afe453e6a082d5c02114f18075ce8c27bb72f05351736d44d57e67126deb8ef7",
+    "pc5_v1_previsoes_teste_random_forest.csv.gz": "dd8a3a836a53203f4a9f08e030b444428c21cc8b3855035d1f3a65b774bee44f",
+    "pc5_v1_previsoes_teste_referencias.csv.gz": "7a9d5e05843bb15c9f2dec9135c8762626e6bcc466a047d6927c1cb342a6cb9d",
+    "pc5_v1_redes_mlp.csv": "d0eac01f90db9c3f0a5ab44d128f9cdb1c1f237123ec9159031c3f57fb3b1588",
+    "pc5_v1_resultados_teste.csv": "de810bfb18b3d606346b8ff248c9741905731f22d09c7eea6f0866450d42a9c5",
+    "pc5_v1_sensibilidade_reajuste.csv": "20d55150244bbab1c7a4d1c174f129080ade377d7065f99db5484a1bd70756f1"
+  }
+}
