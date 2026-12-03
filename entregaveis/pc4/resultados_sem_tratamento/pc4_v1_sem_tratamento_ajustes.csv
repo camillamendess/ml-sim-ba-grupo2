@@ -1,0 +1,13 @@
+algoritmo,conjunto,hiperparametros,tratamento_desbalanceamento,colunas,avisos_convergencia,epocas_mlp,obitos_com_empate_no_k_esimo,tempo_s
+logistica,M1,"{""C"": 0.1}",nenhum,2,0,,,0.6947530150000603
+logistica,M2,"{""C"": 10.0}",nenhum,5,0,,,3.0073690820001957
+logistica,M3,"{""C"": 1.0}",nenhum,6,0,,,5.750699973999872
+random_forest,M1,"{""max_features"": 0.3, ""min_samples_leaf"": 5, ""n_estimators"": 200}",nenhum,2,0,,,19.888303523000104
+random_forest,M2,"{""max_features"": 0.3, ""min_samples_leaf"": 50, ""n_estimators"": 200}",nenhum,5,0,,,16.55418888400004
+random_forest,M3,"{""max_features"": 0.3, ""min_samples_leaf"": 50, ""n_estimators"": 200}",nenhum,6,0,,,17.27316201000008
+mlp,M1,"{""alpha"": 0.001, ""hidden_layer_sizes"": [32]}",nenhum,2,0,"79, 64, 60",,99.10863098499999
+mlp,M2,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",nenhum,5,0,"113, 39, 78",,551.309009734
+mlp,M3,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64, 32]}",nenhum,6,0,"83, 73, 79",,510.539428327
+knn,M1,"{""n_neighbors"": 400, ""weights"": ""uniform""}",nenhum,2,0,,1.0,10.143359923999924
+knn,M2,"{""n_neighbors"": 100, ""weights"": ""uniform""}",nenhum,5,0,,0.9916771144758415,22.78938592400027
+knn,M3,"{""n_neighbors"": 100, ""weights"": ""uniform""}",nenhum,6,0,,0.9712990645192401,169.83975293899994
