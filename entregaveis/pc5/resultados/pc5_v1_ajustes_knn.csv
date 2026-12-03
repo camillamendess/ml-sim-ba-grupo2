@@ -1,0 +1,7 @@
+algoritmo,conjunto,ajuste,hiperparametros,tratamento_desbalanceamento,obitos_ajuste,causas_externas_ajuste,roc_auc_ajuste,pr_auc_ajuste,roc_auc_validacao,pr_auc_validacao,diferenca_maxima_previsoes_pc4,tempo_ajuste_s,tempo_previsao_s
+knn,M1,2022 e 2023,"{""n_neighbors"": 400, ""weights"": ""uniform""}",nenhum,204805,26983,,,0.8512633722640666,0.6110352185494023,0.0,0.4708348619997196,5.6872356429998945
+knn,M1,2022 a 2024,"{""n_neighbors"": 400, ""weights"": ""uniform""}",nenhum,308320,40643,0.8579054471664456,0.6282945838900307,,,,0.48316038499979186,12.343180938999922
+knn,M2,2022 e 2023,"{""n_neighbors"": 100, ""weights"": ""uniform""}",nenhum,204805,26983,,,0.8544426252707611,0.6367241518603571,0.0,0.8649949079999715,21.876702642000055
+knn,M2,2022 a 2024,"{""n_neighbors"": 100, ""weights"": ""uniform""}",nenhum,308320,40643,0.86213968365627,0.6569057002720321,,,,1.3732728250001855,43.12167111500003
+knn,M3,2022 e 2023,"{""n_neighbors"": 100, ""weights"": ""uniform""}",nenhum,204805,26983,,,0.8584677941759593,0.6382794531018517,0.0,1.0881500949999463,55.56877484300003
+knn,M3,2022 a 2024,"{""n_neighbors"": 100, ""weights"": ""uniform""}",nenhum,308320,40643,0.8681331197186447,0.6600559196110446,,,,1.8087836559998323,95.23780378099991
